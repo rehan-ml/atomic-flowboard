@@ -3,13 +3,13 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright");
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
 (async () => {
-  const server = spawn(process.execPath, ["server.js"], {
+  const server = process.env.BASE_URL ? null : spawn(process.execPath, ["server.js"], {
     stdio: ["ignore", "pipe", "pipe"],
     windowsHide: true,
     env: { ...process.env, PORT: "4178" },
   });
-  server.stderr.on("data", (data) => process.stderr.write(data));
-  await new Promise((resolve, reject) => {
+  server?.stderr.on("data", (data) => process.stderr.write(data));
+  if (server) await new Promise((resolve, reject) => {
     server.stdout.once("data", resolve);
     server.once("error", reject);
     server.once("exit", (code) => reject(Error("Test server exited: " + code)));
@@ -24,7 +24,7 @@ const { spawn } = require("node:child_process");
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   try {
-    await page.goto("http://127.0.0.1:4178");
+    await page.goto(process.env.BASE_URL || "http://127.0.0.1:4178");
     await page.locator(".card").first().waitFor();
     assert.equal(await page.locator(".card").count(), 6);
     await page.screenshot({ path: "test-results/desktop.png", fullPage: true });
@@ -191,7 +191,7 @@ const { spawn } = require("node:child_process");
     console.log("PASS: no uncaught browser exceptions.");
   } finally {
     await browser.close();
-    server.kill();
+    server?.kill();
   }
 })().catch((e) => {
   console.error(e);

@@ -2,6 +2,8 @@
 
 A calm Kanban workspace built for the Atomic Computing AI Software Engineering internship assessment.
 
+**[Open live app](https://rehan-ml.github.io/atomic-flowboard/)** · **[Source repository](https://github.com/rehan-ml/atomic-flowboard)**
+
 ![Flowboard board view](docs/board.png)
 
 ## Run
@@ -86,7 +88,7 @@ The test uses installed Microsoft Edge by default (`BROWSER_CHANNEL=chrome` sele
 2. Upload the contents of this folder to the **repository root**. `index.html`, `app.js`, and `model.js` must sit at the top level. Do not upload the whole parent VaultChat project or `test-results/`.
 3. Go to **Settings → Pages → Deploy from a branch**.
 4. Choose **main** and **/(root)**, then Save.
-5. When GitHub finishes publishing, open `https://rehan-ml.github.io/atomic-flowboard/` (this is the expected address, not a deployment that has already been created).
+5. When GitHub finishes publishing, open `https://rehan-ml.github.io/atomic-flowboard/`.
 6. Verify creating/moving a card, refreshing, exporting, and generating an AI summary on the public origin. The localhost board does not transfer automatically; use export/import if needed.
 
 All asset paths are relative, including the worker URL, so hosting under a repository subpath works. No credit card or API key is needed. An alternative is uploading this folder with Netlify manual deployment; use no build command and publish this folder.
