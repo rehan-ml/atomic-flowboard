@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <meta
+      name="description"
+      content="A calmer place to move work forward. A Kanban workspace with saved boards and private AI summaries."
+    />
+    <title>Flowboard · Make room for good work</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <a class="brand" href="./"
+          ><span class="brand-mark">f</span>flowboard<span class="brand-dot"
+            >.</span
+          ></a
+        >
+        <div class="workspace-pill">
+          <span class="workspace-icon">R</span
+          ><span>Rehan’s workspace<small>PERSONAL WORKSPACE</small></span
+          ><span class="workspace-check">✓</span>
+        </div>
+        <div class="nav-section">
+          <span>WORKSPACE</span><span class="live-dot"></span>
+        </div>
+        <div class="section-label">
+          <span>Your boards</span
+          ><button
+            class="icon-button"
+            id="new-board"
+            title="Create board"
+            aria-label="Create board"
+          >
+            +
+          </button>
+        </div>
+        <nav id="board-nav" aria-label="Boards"></nav>
+        <button class="sidebar-add" id="create-board">
+          + <span>Create a new board</span>
+        </button>
+        <div class="sidebar-bottom">
+          <div class="local-note">
+            <span>◈</span>
+            <div>
+              Your work, your browser.
+              <p>Saved on this device. Export a backup to keep it safe.</p>
+            </div>
+          </div>
+          <button class="sidebar-tool" id="export">
+            ↓ <span>Export workspace</span>
+          </button>
+          <button class="sidebar-tool" id="import">
+            ↑ <span>Import backup</span>
+          </button>
+          <input
+            id="import-file"
+            type="file"
+            accept="application/json,.json"
+            hidden
+          />
+          <div class="profile">
+            <span class="avatar">RR</span>
+            <div>Rehan Raza<small>Let’s build something good.</small></div>
+          </div>
+        </div>
+      </aside>
+      <main>
+        <header class="topbar">
+          <div class="breadcrumb">
+            Workspace <span>/</span>
+            <strong id="breadcrumb-name">Product launch</strong>
+          </div>
+          <div class="top-actions">
+            <span id="save-state" role="status"
+              >✓ All changes saved locally</span
+            ><span class="avatar small">RR</span>
+          </div>
+        </header>
+        <section class="board-header">
+          <div class="eyebrow">
+            <span></span> A LITTLE CLARITY. A LOT OF MOMENTUM.
+          </div>
+          <div class="board-title-row">
+            <div>
+              <h1 id="board-name"></h1>
+              <p id="board-description"></p>
+            </div>
+            <div class="board-actions">
+              <button class="button subtle" id="edit-board">Edit board</button
+              ><button class="button primary" id="summary-button">
+                <span>✧</span> Board brief <span class="ai-tag">AI</span>
+              </button>
+            </div>
+          </div>
+          <div class="metrics" id="metrics"></div>
+        </section>
+        <section class="board-toolbar" aria-label="Board controls">
+          <div class="board-tab">▥ <span>Board</span></div>
+          <div class="filters">
+            <label class="search"
+              ><span>⌕</span
+              ><input
+                id="search"
+                type="search"
+                placeholder="Search cards…"
+                aria-label="Search cards"
+              /><kbd>/</kbd></label
+            ><select id="priority-filter" aria-label="Filter by priority">
+              <option value="">All priorities</option>
+              <option value="high">High priority</option>
+              <option value="medium">Medium priority</option>
+              <option value="low">Low priority</option></select
+            ><button class="button subtle" id="clear-filters" hidden>
+              Clear
+            </button>
+          </div>
+          <div class="toolbar-right">
+            <span id="card-count"></span
+            ><button class="button subtle" id="add-list">+ Add list</button>
+          </div>
+        </section>
+        <div id="board" class="kanban" aria-label="Kanban board"></div>
+        <footer class="board-footer">
+          <span>◎ A little progress, every day.</span
+          ><span>Drag to move · Open a card for details</span>
+        </footer>
+      </main>
+    </div>
+    <dialog id="editor">
+      <form id="editor-form">
+        <div class="dialog-header">
+          <div>
+            <div class="eyebrow" id="editor-eyebrow">MAKE IT HAPPEN</div>
+            <h2 id="editor-title"></h2>
+          </div>
+          <button
+            type="button"
+            class="icon-button close"
+            data-close
+            aria-label="Close dialog"
+          >
+            ×
+          </button>
+        </div>
+        <div id="editor-fields"></div>
+        <div class="dialog-footer">
+          <button type="button" class="button danger" id="delete-item" hidden>
+            Delete
+          </button>
+          <div class="dialog-footer-right">
+            <button type="button" class="button subtle" data-close>
+              Cancel</button
+            ><button type="submit" class="button primary">Save changes</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="brief">
+      <div class="dialog-header">
+        <div>
+          <div class="eyebrow">A CLEARER PICTURE</div>
+          <h2>Your board, in a nutshell.</h2>
+        </div>
+        <button class="icon-button close" data-close aria-label="Close summary">
+          ×
+        </button>
+      </div>
+      <div id="brief-content"></div>
+      <div class="ai-box">
+        <span class="sparkle">✧</span>
+        <div>
+          <h3>A fresh perspective, powered by AI.</h3>
+          <p>
+            Generate a short summary with a model running in your browser. First
+            use downloads a few hundred MB. Board text stays on this device;
+            internet is needed for model files.
+          </p>
+          <button class="button primary" id="generate-ai">
+            ✧ Generate AI summary
+          </button>
+          <p id="ai-status" role="status" aria-live="polite"></p>
+          <div id="ai-output" hidden></div>
+        </div>
+      </div>
+      <div class="brief-footnote">
+        AI drafts can miss context. Counts and priorities above are calculated
+        directly from your board.
+      </div>
+    </dialog>
+    <dialog id="confirm">
+      <div class="dialog-header"><h2 id="confirm-title">Are you sure?</h2></div>
+      <p id="confirm-copy"></p>
+      <div class="dialog-footer">
+        <button class="button subtle" id="confirm-cancel">Cancel</button
+        ><button class="button danger solid" id="confirm-ok">Delete</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
